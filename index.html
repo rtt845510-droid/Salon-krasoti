@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laser Love · Лазерная эпиляция в Санкт-Петербурге</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1512;
+  --panel:#161f19;
+  --panel2:#1c2820;
+  --green:#2fae5e;
+  --green-soft:#7ed49a;
+  --ink:#eef4ef;
+  --muted:#9db3a4;
+  --line:rgba(126,212,154,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{font-family:'PT Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.15}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 4vw;width:100%}
+
+/* Шапка */
+header{background:var(--bg);border-bottom:1px solid var(--line);width:100%}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;gap:1rem;flex-wrap:wrap}
+.logo b{font-family:'PT Sans',sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.12em;color:#fff}
+.logo b i{color:var(--green);font-style:normal}
+.logo small{display:block;font-size:.55rem;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+nav{display:flex;gap:1.4rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;flex-wrap:wrap}
+nav a{color:#cfe0d4}
+nav a.active{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-block;padding:.8rem 1.5rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--green);cursor:pointer;text-align:center}
+.btn-green{background:var(--green);color:#06110a;font-weight:700}
+.btn-ghost{background:transparent;color:var(--green-soft)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{width:24px;height:2px;background:var(--green)}
+
+/* Герой */
+.hero{padding:90px 0 80px}
+.kicker{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--green-soft);margin-bottom:1.4rem}
+.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);margin-bottom:1.4rem;color:#fff;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .lead{color:var(--muted);max-width:480px;font-size:1rem;margin-bottom:2.2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* Фото результата: только foto.jpg из папки проекта */
+.before-after{padding:70px 0;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.before-after .wrap{display:flex;justify-content:center}
+.before-after img{width:100%;max-width:720px;height:auto;display:block}
+
+/* Услуги: вертикальный раскрывающийся список */
+.services{padding:80px 0}
+.k-green{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--green);margin-bottom:1rem}
+.services h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:1rem;color:#fff}
+.services .desc{color:var(--muted);font-size:.92rem;margin-bottom:2.2rem;max-width:520px}
+.svc{border-top:1px solid var(--line)}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc-head{width:100%;background:none;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 0;color:#fff;font-family:'Playfair Display',serif;font-size:1.35rem;text-align:left}
+.svc-head span{font-family:'PT Sans',sans-serif;font-size:1.4rem;color:var(--green);flex:0 0 auto}
+.svc-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.svc.open .svc-body{max-height:420px}
+.svc-body ul{list-style:none;padding:0 0 1.3rem}
+.svc-body li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px dashed rgba(126,212,154,.14);font-size:.9rem;color:var(--muted)}
+.svc-body li b{font-weight:400;color:var(--ink)}
+.svc-body li span{color:var(--green-soft);white-space:nowrap}
+
+/* Оффер */
+.promo{background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.promo .wrap{padding:60px 4vw;max-width:620px}
+.promo h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin:1rem 0 1.2rem;color:#fff}
+.promo p{color:var(--muted);margin-bottom:1.8rem}
+
+/* Почему мы */
+.why{padding:80px 0}
+.why h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:1.2rem;color:#fff;max-width:560px}
+.why .desc{color:var(--muted);max-width:520px;margin-bottom:2rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:1.4rem .5rem;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{font-family:'Playfair Display',serif;font-size:2rem;color:var(--green-soft);display:block;margin-bottom:.2rem}
+.stat small{color:var(--muted);font-size:.76rem}
+
+/* Контакты */
+.find{padding:70px 0 80px;border-top:1px solid var(--line)}
+.find h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin-bottom:1.2rem;color:#fff}
+.find p{color:var(--muted);max-width:520px;margin-bottom:.6rem}
+.find .row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dashed rgba(126,212,154,.14);flex-wrap:wrap}
+.find .row b{font-weight:700;color:#fff}
+.find .row span{color:var(--green-soft)}
+.find .note{margin-top:1.2rem;font-size:.85rem}
+
+/* Футер */
+footer{background:#0a0f0c;border-top:1px solid var(--line);padding:60px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:2.4rem;padding-bottom:2.2rem;border-bottom:1px solid var(--line)}
+.f-logo b{font-family:'PT Sans',sans-serif;font-size:1.15rem;letter-spacing:.12em;color:#fff;font-weight:700}
+.f-logo b i{color:var(--green);font-style:normal}
+.f-logo small{display:block;font-size:.55rem;letter-spacing:.28em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+footer h4{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+footer ul{list-style:none}
+footer li{margin-bottom:.5rem}
+footer ul a{color:var(--muted)}
+.foot-contact p{color:var(--muted);margin-bottom:.5rem;font-size:.86rem}
+.foot-contact span{color:var(--green-soft)}
+.foot-bottom{padding-top:1.4rem;color:#6f8577;font-size:.74rem}
+.foot-bottom a{color:var(--muted);margin-right:1.2rem}
+.disclaimer{margin-top:1.2rem;padding:1rem 1.2rem;border:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+.disclaimer b{color:var(--green-soft)}
+
+@media(max-width:860px){
+  .burger{display:flex}
+  header .btn-green{display:none}
+  nav{position:absolute;top:64px;left:0;right:0;background:var(--panel);flex-direction:column;align-items:center;gap:1.2rem;padding:1.4rem 0;font-size:.9rem;max-height:0;overflow:hidden;border-bottom:1px solid var(--line)}
+  nav.open{max-height:360px}
+  header{position:relative}
+  .features .wrap{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line)}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:0}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">
+      <b>LASER <i>LOVE</i></b>
+      <small>лазерная эпиляция</small>
+    </div>
+    <nav id="nav">
+      <a href="#" class="active">Главная</a>
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#footer">Контакты</a>
+    </nav>
+    <a href="#footer" class="btn btn-green">Записаться</a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">Гладкость с первого сеанса</p>
+    <h1>Лазерная эпиляция без боли и без <em>компромиссов</em></h1>
+    <p class="lead">Диодные и Nd:Yap лазеры, холодный обдув и внимательные мастера с профильным образованием. Результат заметен уже после первой процедуры.</p>
+    <div class="hero-btns">
+      <a href="#footer" class="btn btn-green">Записаться</a>
+      <a href="#services" class="btn btn-ghost">Наши услуги</a>
+    </div>
+  </div>
+</section>
+
+<section class="before-after">
+  <div class="wrap">
+    <img src="foto.jpg" alt="Результат процедуры">
+  </div>
+</section>
+<section class="services" id="services">
+  <div class="wrap">
+    <p class="k-green">Наши услуги</p>
+    <h2>Гладкость для вас</h2>
+    <p class="desc">Нажмите на строку, чтобы увидеть цены и длительность процедур.</p>
+
+    <div class="svc">
+      <button class="svc-head">Лазерная эпиляция <span>+</span></button>
+      <div class="svc-body">
+        <ul>
+          <li><b>Бикини + голени + подмышки</b><span>3 250 ₽</span></li>
+          <li><b>Всё тело, 5 зон</b><span>4 990 ₽</span></li>
+          <li><b>Подмышки</b><span>от 700 ₽</span></li>
+          <li><b>Голени полностью</b><span>от 1 900 ₽</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc">
+      <button class="svc-head">Эпиляция для мужчин <span>+</span></button>
+      <div class="svc-body">
+        <ul>
+          <li><b>Спина полностью</b><span>от 2 900 ₽</span></li>
+          <li><b>Грудь + живот</b><span>от 2 400 ₽</span></li>
+          <li><b>Шея + щёки</b><span>от 1 200 ₽</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc">
+      <button class="svc-head">Уход за кожей <span>+</span></button>
+      <div class="svc-body">
+        <ul>
+          <li><b>Чистка лица</b><span>от 3 500 ₽</span></li>
+          <li><b>Пилинги</b><span>от 2 800 ₽</span></li>
+          <li><b>Аппаратное омоложение</b><span>от 4 200 ₽</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="promo" id="prices">
+  <div class="wrap">
+    <p class="k-green">Для новых гостей</p>
+    <h2>Скидка 20% на первый визит при записи онлайн</h2>
+    <p>Оставьте заявку в блоке контактов ниже, и администратор подтвердит удобное время.</p>
+    <a href="#footer" class="btn btn-green">Записаться</a>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <p class="k-green">Почему выбирают нас</p>
+    <h2>Там, где гладкость встречает заботу</h2>
+    <p class="desc">Laser Love ставит во главу стерильность, индивидуальные настройки лазера и внимание к каждой детали процедуры. Вы всегда знаете, что происходит с вашей кожей и почему.</p>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><b>200+</b><small>отзывов на картах</small></div>
+  <div class="stat"><b>59</b><small>фото работ в профиле</small></div>
+  <div class="stat"><b>8 мин</b><small>от метро Академическая</small></div>
+  <div class="stat"><b>10–21</b><small>ежедневно, без выходных</small></div>
+</div>
+
+<section class="find">
+  <div class="wrap">
+    <p class="k-green">Контакты</p>
+    <h2>Как нас найти</h2>
+    <p>Мы в ЖК Орбита, 8 минут пешком от метро «Академическая». Вход со стороны Гжатской улицы.</p>
+    <div class="row"><b>Адрес</b><span>ЖК Орбита, Гжатская ул., 22 к1, Санкт-Петербург, 195220</span></div>
+    <div class="row"><b>Часы работы</b><span>Ежедневно 10:00–21:00, по предварительной записи</span></div>
+    <div class="row"><b>Телефон</b><span>########</span></div>
+    <div class="row"><b>Мессенджер</b><span>Написать в WhatsApp: ########</span></div>
+    <p class="note">Метро «Академическая», Калининский район.</p>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="f-logo">
+        <b>LASER <i>LOVE</i></b>
+        <small>лазерная эпиляция</small>
+        <p style="margin-top:1rem;color:var(--muted);font-size:.84rem">Гладкая кожа без боли и компромиссов. Диодные и Nd:Yap лазеры, холодный обдув, бережный подход.</p>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#">Главная</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#prices">Цены</a></li>
+          <li><a href="#footer">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <h4>Контакты</h4>
+        <p>ЖК Орбита, Гжатская ул., 22 к1, Санкт-Петербург</p>
+        <p>Телефон: <span>########</span></p>
+        <p>WhatsApp: <span>########</span></p>
+        <p>Ежедневно 10:00–21:00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026. Демонстрационный макет сайта.</span><br>
+      <a href="#">Политика конфиденциальности</a><a href="#">Условия использования</a>
+    </div>
+    <div class="disclaimer">
+      <b>Внимание:</b> сайт-концепт создан в демонстрационных целях и не связан с салоном Laser Love. Все права на название, бренд и материалы Laser Love принадлежат их законным владельцам. Актуальную информацию об услугах и ценах уточняйте непосредственно в салоне.
+    </div>
+  </div>
+</footer>
+
+<script>
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+document.querySelectorAll('.svc-head').forEach(head=>{
+  head.addEventListener('click',()=>{
+    const item=head.parentElement;
+    item.classList.toggle('open');
+    head.querySelector('span').textContent=item.classList.contains('open')?'−':'+';
+  });
+});
+</script>
+</body>
+</html>
